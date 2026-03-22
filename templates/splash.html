@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What in the World — Trends and Concerns</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:        #1a1a18;
+      --ink-mid:    #3d3d39;
+      --ink-light:  #6b6b65;
+      --ink-faint:  #9e9e97;
+      --paper:      #f7f5f0;
+      --paper-warm: #f0ede5;
+      --rule:       #d6d2c8;
+      --accent:     #c0392b;
+      --accent-dim: #8b2a1f;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    Georgia, serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      margin: 0;
+    }
+
+    /* ── Masthead ── */
+    .masthead {
+      border-bottom: 3px double var(--ink);
+      padding: 1.5rem 2rem 1.2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      width: 100vw;
+      max-width: 100vw;
+      background: transparent;
+      box-sizing: border-box;
+    }
+    .masthead-wordmark {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .masthead-wordmark em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .masthead-tagline {
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      font-style: italic;
+      letter-spacing: 0.02em;
+      flex: 1;
+    }
+
+    /* ── Splash card ── */
+    .splash-container {
+      max-width: 640px;
+      width: calc(100% - 3rem);
+      margin: 5rem auto 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin: 0 0 2rem;
+      color: var(--ink-mid);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    /* ── Prompt bar ── */
+    .prompt-bar {
+      position: relative;
+      background: #fff;
+      border: 1.5px solid var(--rule);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+      transition: border-color 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+    .prompt-bar:focus-within {
+      border-color: var(--ink-faint);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 56px;
+      max-height: 200px;
+      padding: 1rem 1.2rem 0.4rem;
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      overflow-y: auto;
+      line-height: 1.55;
+      box-sizing: border-box;
+      field-sizing: content; /* auto-grow where supported */
+    }
+    .prompt-textarea::placeholder {
+      color: var(--ink-faint);
+    }
+
+    /* ── Bottom toolbar inside bar ── */
+    .prompt-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.6rem 0.55rem 0.9rem;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Mic button */
+    .btn-mic {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s, color 0.14s;
+      flex-shrink: 0;
+    }
+    .btn-mic:hover {
+      background: var(--paper-warm);
+      color: var(--ink-mid);
+    }
+    .btn-mic.listening {
+      color: var(--accent);
+      background: #fdf0ee;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(192,57,43,0.25); }
+      50%       { box-shadow: 0 0 0 6px rgba(192,57,43,0); }
+    }
+    .btn-mic svg { width: 18px; height: 18px; }
+
+    /* Submit button */
+    .btn-submit {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s, transform 0.1s;
+      flex-shrink: 0;
+    }
+    .btn-submit:hover  { background: var(--ink-mid); }
+    .btn-submit:active { transform: scale(0.93); }
+    .btn-submit:disabled {
+      background: var(--rule);
+      color: var(--ink-faint);
+      cursor: default;
+    }
+    .btn-submit svg { width: 16px; height: 16px; }
+
+    /* ── Status text ── */
+    .status {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-top: 0.85rem;
+      min-height: 1.2em;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Hint row ── */
+    .hint {
+      margin-top: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+
+    /* ── Live speech overlay ── */
+    .speech-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: #fff;
+      padding: 1rem 1.2rem 3.5rem;
+      overflow: hidden;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .speech-overlay.active { display: block; }
+    .speech-interim {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      color: var(--ink-faint);
+      font-style: italic;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .speech-final {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .sound-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .sound-bars.active { display: inline-flex; }
+    .sound-bars span {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: bar-bounce 0.9s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .sound-bars span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+    .sound-bars span:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+    .sound-bars span:nth-child(3) { height: 18px; animation-delay: 0.05s; }
+    .sound-bars span:nth-child(4) { height: 10px; animation-delay: 0.25s; }
+    .sound-bars span:nth-child(5) { height: 6px;  animation-delay: 0.1s; }
+    @keyframes bar-bounce {
+      0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
+      50%       { transform: scaleY(1);   opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <span class="masthead-wordmark">What in the <em>World</em></span>
+    <span class="masthead-tagline">Be concerned about something</span>
+  </header>
+
+  <div class="splash-container">
+    <h1>What's your worldly concern today?</h1>
+
+    <div class="prompt-bar" id="prompt-bar">
+      <textarea
+        id="concern-input"
+        class="prompt-textarea"
+        placeholder="Describe a concern, topic, or mood you want to explore…"
+        rows="1"
+        autofocus
+      ></textarea>
+
+      <div class="speech-overlay" id="speech-overlay"><div id="speech-display"></div></div>
+      <div class="prompt-toolbar">
+        <div class="toolbar-left">
+          <!-- Mic button -->
+          <button class="btn-mic" id="mic-btn" onclick="toggleSpeech()" title="Speak your concern">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3"/>
+              <path d="M5 10a7 7 0 0 0 14 0"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+              <line x1="9"  y1="22" x2="15" y2="22"/>
+            </svg>
+          </button>
+          <span class="sound-bars" id="sound-bars"><span></span><span></span><span></span><span></span><span></span></span>
+        </div>
+
+        <!-- Submit button -->
+        <button class="btn-submit" id="submit-btn" onclick="submitConcern()" title="Submit" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"/>
+            <polyline points="5 12 12 5 19 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="status" id="status"></div>
+    <p class="hint">Press Enter to submit · Shift+Enter for a new line</p>
+  </div>
+
+  <script>
+    const textarea   = document.getElementById('concern-input');
+    const submitBtn  = document.getElementById('submit-btn');
+    const micBtn     = document.getElementById('mic-btn');
+    const statusEl   = document.getElementById('status');
+
+    /* Auto-resize textarea */
+    textarea.addEventListener('input', () => {
+      textarea.style.height = 'auto';
+      textarea.style.height = textarea.scrollHeight + 'px';
+      submitBtn.disabled = !textarea.value.trim();
+    });
+
+    /* Enter to submit, Shift+Enter for newline */
+    textarea.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!submitBtn.disabled) submitConcern();
+      }
+    });
+
+    /* ── Speech ── */
+    let recognizing = false;
+    let recognition;
+    let usedSpeech = false;
+    const overlay    = document.getElementById('speech-overlay');
+    const speechDisp = document.getElementById('speech-display');
+    const soundBars  = document.getElementById('sound-bars');
+
+    function showOverlay(finalText, interimText) {
+      overlay.classList.add('active');
+      speechDisp.innerHTML =
+        (finalText   ? `<span class="speech-final">${finalText}</span> ` : '') +
+        (interimText ? `<span class="speech-interim">${interimText}…</span>` : '');
+    }
+    function hideOverlay() {
+      overlay.classList.remove('active');
+      speechDisp.innerHTML = '';
+    }
+
+    function toggleSpeech() {
+      if (recognizing) { recognition && recognition.stop(); return; }
+      if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+        statusEl.textContent = 'Speech recognition not supported in this browser.';
+        return;
+      }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SR();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+      recognition.continuous = false;
+
+      let gotResult = false;
+      let finalTranscript = '';
+
+      recognition.onstart = () => {
+        recognizing = true;
+        gotResult = false;
+        finalTranscript = '';
+        usedSpeech = true;
+        micBtn.classList.add('listening');
+        soundBars.classList.add('active');
+        statusEl.textContent = '';
+        showOverlay('', 'Listening');
+      };
+      recognition.onresult = e => {
+        gotResult = true;
+        let interim = '';
+        finalTranscript = '';
+        for (let i = 0; i < e.results.length; i++) {
+          if (e.results[i].isFinal) {
+            finalTranscript += e.results[i][0].transcript;
+          } else {
+            interim += e.results[i][0].transcript;
+          }
+        }
+        showOverlay(finalTranscript, interim);
+      };
+      recognition.onerror = e => {
+        gotResult = true;
+        recognizing = false;
+        micBtn.classList.remove('listening');
+        soundBars.classList.remove('active');
+        hideOverlay();
+        statusEl.textContent = 'Error: ' + e.error;
+      };
+      recognition.onend = () => {
+        recognizing = false;
+        micBtn.classList.remove('listening');
+        soundBars.classList.remove('active');
+        hideOverlay();
+        if (finalTranscript.trim()) {
+          textarea.value = finalTranscript.trim();
+          textarea.dispatchEvent(new Event('input'));
+          // Auto-submit once speech is done
+          submitConcern();
+        } else if (!gotResult) {
+          statusEl.textContent = 'No speech detected.';
+        }
+      };
+      recognition.start();
+    }
+
+    /* ── Submit ── */
+    async function submitConcern() {
+      const concern = textarea.value.trim();
+      if (!concern) { statusEl.textContent = 'Please enter or speak your concern.'; return; }
+      statusEl.textContent = 'Submitting…';
+      submitBtn.disabled = true;
+
+      const formData = new URLSearchParams();
+      formData.append('concern', concern);
+      try {
+        const res = await fetch('/api/submit_concern', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData
+        });
+        if (res.ok) {
+          sessionStorage.setItem('witw_concern', concern);
+          sessionStorage.setItem('witw_used_speech', usedSpeech ? '1' : '0');
+          window.location.href = '/trend';
+        } else {
+          statusEl.textContent = 'Failed to submit concern.';
+          submitBtn.disabled = false;
+        }
+      } catch {
+        statusEl.textContent = 'Network error — please try again.';
+        submitBtn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

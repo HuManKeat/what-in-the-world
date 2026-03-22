@@ -1,0 +1,11 @@
+google-genai
+fastapi
+uvicorn[standard]
+httpx
+beautifulsoup4
+python-multipart
+lxml
+apscheduler
+Pillow
+ffmpeg
+setuptools-rust
